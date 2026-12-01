@@ -1,0 +1,51 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [3 0 R] /Count 1 >>
+endobj
+3 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 5 0 R /F2 6 0 R >> >> /Contents 4 0 R >>
+endobj
+4 0 obj
+<< /Length 1313 >>
+stream
+BT /F2 9 Tf 72 790 Td (PLACEHOLDER RESUME - REPLACE public/resume.pdf WITH YOUR OWN) Tj ET
+BT /F1 24 Tf 72 744 Td (Carl Aldouz D. Bicol) Tj ET
+BT /F2 12 Tf 72 722 Td (Full-Stack Developer) Tj ET
+BT /F2 10 Tf 72 704 Td (carlbicoll@gmail.com  |  github.com/carlbicoll  |  linkedin.com/in/carlbicoll) Tj ET
+BT /F1 11 Tf 72 660 Td (SUMMARY) Tj ET
+BT /F2 10 Tf 72 644 Td (Information Technology graduate \(2027\) building full-stack web applications with) Tj ET
+BT /F2 10 Tf 72 630 Td (TypeScript, React, Next.js and Node.js. Seeking a first full-time role or freelance work.) Tj ET
+BT /F1 11 Tf 72 594 Td (EDUCATION) Tj ET
+BT /F2 10 Tf 72 578 Td (BS Information Technology - University of Batangas  \(2023 - 2027\)) Tj ET
+BT /F1 11 Tf 72 542 Td (PROJECTS) Tj ET
+BT /F2 10 Tf 72 526 Td (SK-Ledge    -  blockchain ledger for local youth councils   \(Next.js, Supabase\)) Tj ET
+BT /F2 10 Tf 72 512 Td (Project Two -  replace with your own build                  \(stack, stack\)) Tj ET
+BT /F2 10 Tf 72 498 Td (Project Three -  replace with your own build                \(stack, stack\)) Tj ET
+BT /F1 11 Tf 72 462 Td (SKILLS) Tj ET
+BT /F2 10 Tf 72 446 Td (TypeScript, JavaScript, Python, SQL, React, Next.js, Tailwind CSS,) Tj ET
+BT /F2 10 Tf 72 432 Td (Node.js, Express, PostgreSQL, REST APIs, Git, Docker, Figma) Tj ET
+endstream
+endobj
+5 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >>
+endobj
+6 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+xref
+0 7
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000115 00000 n 
+0000000251 00000 n 
+0000001616 00000 n 
+0000001691 00000 n 
+trailer
+<< /Size 7 /Root 1 0 R >>
+startxref
+1761
+%%EOF
