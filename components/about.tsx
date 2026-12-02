@@ -4,7 +4,7 @@ import Section from "./section";
 
 export default function About() {
   return (
-    <Section id="about" index="01" title="about">
+    <Section id="about" index="02" title="about">
       <div className="grid gap-12 lg:grid-cols-[minmax(0,1fr)_15rem] lg:gap-20">
         <div className="space-y-5">
           {site.bio.map((paragraph, index) => (

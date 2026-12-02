@@ -9,10 +9,33 @@
 export type Project = {
   title: string;
   year: string;
+  /** One-line teaser shown in the project list. */
   summary: string;
-  tags: string[];
-  /** Leave undefined while there is no case study — the row renders as "soon". */
-  href?: string;
+  tags: readonly string[];
+  /** Longer intro shown at the top of the case-study modal. */
+  description: string;
+  /** The concrete issues you ran into, one per bullet. */
+  problems: readonly string[];
+  /** What you built and why it works, one per bullet. */
+  solution: readonly string[];
+  github?: string;
+  live?: string;
+  /**
+   * Optional screenshots shown in the modal as a horizontal strip — add as
+   * many or as few as you like. Drop the files in public/projects/ and
+   * reference them here, e.g.
+   * { src: "/projects/sk-ledge-01.png", alt: "Ledger dashboard" }.
+   * Until you add any, the modal shows two placeholder frames.
+   */
+  screenshots?: readonly { src: string; alt: string }[];
+};
+
+export type SkillLevel = "core" | "working" | "familiar";
+
+export type Skill = {
+  name: string;
+  /** core = reach for it first, working = shipped with it, familiar = used it. */
+  level: SkillLevel;
 };
 
 export type Social = { label: string; href: string };
@@ -65,35 +88,41 @@ export const site = {
   skills: [
     {
       group: "Languages",
-      items: ["TypeScript", "JavaScript", "Python"],
+      items: [
+        { name: "TypeScript", level: "core" },
+        { name: "JavaScript", level: "core" },
+        { name: "Python", level: "working" },
+      ],
     },
     {
       group: "Frontend",
       items: [
-        "React",
-        "Next.js",
-        "Tailwind CSS",
-        "HTML / CSS",
-        "Framer Motion",
-        "PWA",
+        { name: "React", level: "core" },
+        { name: "Next.js", level: "core" },
+        { name: "Tailwind CSS", level: "core" },
+        { name: "Framer Motion", level: "familiar" },
       ],
     },
     {
       group: "Backend",
       items: [
-        "Node.js",
-        "Express",
-        "PostgreSQL",
-        "REST APIs",
-        "Supabase",
-        "Firebase",
+        { name: "Node.js", level: "core" },
+        { name: "PostgreSQL", level: "core" },
+        { name: "REST APIs", level: "core" },
+        { name: "Supabase", level: "core" },
+        { name: "Firebase", level: "familiar" },
       ],
     },
     {
       group: "Tools",
-      items: ["Git / GitHub", "Figma", "Postman", "Vercel"],
+      items: [
+        { name: "Git / GitHub", level: "core" },
+        { name: "Figma", level: "familiar" },
+        { name: "Postman", level: "working" },
+        { name: "Vercel", level: "working" },
+      ],
     },
-  ],
+  ] satisfies { group: string; items: Skill[] }[],
 
   /** Education, internships, org work — most recent first. */
   experience: [
@@ -155,14 +184,32 @@ export const site = {
         "Solidity",
         "Base Mainnet",
       ],
-      href: "https://www.sk-ledge.com",
+      // Placeholder case study — replace with your real notes.
+      description:
+        "SK-Ledge is a records platform for Sangguniang Kabataan councils in Batangas Province. Budget documents, resolutions, and project records are written to a public ledger so residents can confirm what was spent without asking for access.",
+      problems: [
+        "Council records lived in private spreadsheets and group chats, so residents had no way to verify how funds were spent.",
+        "An edit to a record could not be traced back to a person or a date.",
+        "Staff are not developers and could not be asked to sign wallet transactions for every entry.",
+      ],
+      solution: [
+        "Records are hashed on Base Mainnet through a small Solidity contract while the readable copy stays in Supabase, so the chain only holds what has to be tamper-proof.",
+        "A Next.js admin panel gives staff a familiar form to publish from, so no one has to sign a wallet transaction to file a record.",
+        "The public ledger is presented as a plain timeline with Framer Motion instead of a list of raw transactions.",
+      ],
+      github: "https://github.com/carlbicoll", // Placeholder
+      live: "https://www.sk-ledge.com",
+      // Add screenshots once they exist:
+      // screenshots: [
+      //   { src: "/projects/sk-ledge-01.png", alt: "Public ledger timeline" },
+      // ],
     },
   ] satisfies Project[],
 } as const;
 
 export const nav = [
-  { id: "about", label: "about" },
   { id: "projects", label: "projects" },
+  { id: "about", label: "about" },
   { id: "stack", label: "stack" },
   { id: "path", label: "path" },
   { id: "contact", label: "contact" },

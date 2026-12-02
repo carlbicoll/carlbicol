@@ -17,8 +17,8 @@ export default function Home() {
 
       <main id="main" className="relative z-10">
         <Hero />
-        <About />
         <Work />
+        <About />
         <Skills />
         <Experience />
         <Contact />

@@ -2,8 +2,11 @@ import Image from "next/image";
 import { site } from "@/lib/content";
 import Magnetic from "./magnetic";
 import Reveal from "./reveal";
+import TiltCard from "./tilt-card";
 
-const marqueeItems = [...site.skills.flatMap((group) => group.items)];
+const marqueeItems = [
+  ...site.skills.flatMap((group) => group.items.map((item) => item.name)),
+];
 
 function Corner({ position }: { position: string }) {
   return (
@@ -17,7 +20,10 @@ function Corner({ position }: { position: string }) {
 function Portrait() {
   return (
     <figure className="mx-auto w-full max-w-[17rem] lg:mx-0">
-      <div className="relative aspect-[4/5] overflow-hidden border border-line bg-surface">
+      <TiltCard
+        max={12}
+        className="relative aspect-[4/5] overflow-hidden border border-line bg-surface"
+      >
         {site.photo ? (
           <Image
             src={site.photo}
@@ -40,7 +46,7 @@ function Portrait() {
             />
             <div
               aria-hidden="true"
-              className="absolute inset-0 bg-[radial-gradient(circle_at_50%_35%,rgba(201,247,79,0.14),transparent_65%)]"
+              className="absolute inset-0 bg-[radial-gradient(circle_at_50%_35%,rgba(90,162,255,0.14),transparent_65%)]"
             />
             <span className="relative text-5xl font-semibold tracking-[-0.04em] text-accent">
               {site.initials}
@@ -55,7 +61,7 @@ function Portrait() {
         <Corner position="right-2 top-2 border-r border-t" />
         <Corner position="bottom-2 left-2 border-b border-l" />
         <Corner position="bottom-2 right-2 border-b border-r" />
-      </div>
+      </TiltCard>
       <figcaption className="mt-2.5 flex items-center justify-between text-[9px] uppercase tracking-[0.22em] text-muted">
         <span>fig. 01</span>
         <span>{site.initials} / operator</span>
@@ -75,7 +81,6 @@ export default function Hero() {
       <div className="shell relative">
         <Reveal className="flex flex-wrap items-center gap-x-4 gap-y-2 text-[10px] uppercase tracking-[0.26em] text-muted">
           <span className="text-accent">[ portfolio ]</span>
-          <span>v1 — 2026</span>
           <span className="hidden text-line sm:inline">/</span>
           <span>{site.location}</span>
           <span className="ml-auto flex items-center gap-2">
@@ -149,7 +154,10 @@ export default function Hero() {
               className="flex shrink-0 items-center gap-6 pr-6 text-[10px] uppercase tracking-[0.24em] text-muted"
             >
               {marqueeItems.map((item) => (
-                <span key={item} className="flex items-center gap-6">
+                <span
+                  key={item}
+                  className="flex items-center gap-6 transition-colors duration-200 hover:text-accent"
+                >
                   {item}
                   <span className="text-accent/60">·</span>
                 </span>
